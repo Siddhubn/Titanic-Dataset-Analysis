@@ -1,5 +1,7 @@
 # Titanic Dataset Analysis
 
+**Live site:** https://siddhubn.github.io/Titanic-Dataset-Analysis/
+
 ## Overview
 This project involves performing **data cleaning** and **exploratory data analysis (EDA)** on the Titanic dataset from Kaggle. The dataset contains information about passengers on the Titanic, including whether they survived or not. This analysis explores the relationships between various features and identifies patterns and trends in the data.
 

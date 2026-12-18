@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titanic Dataset Analysis — Clean and explore the Kaggle Titanic data</title>
+  <meta name="description" content="A Python script that cleans the Kaggle Titanic CSVs, engineers a Title feature, and plots survival patterns with pandas, NumPy, Matplotlib, and Seaborn.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://siddhubn.github.io/Titanic-Dataset-Analysis/">
+  <meta property="og:title" content="Titanic Dataset Analysis">
+  <meta property="og:description" content="A Python script that cleans the Kaggle Titanic CSVs, engineers a Title feature, and plots survival patterns with pandas, NumPy, Matplotlib, and Seaborn.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://siddhubn.github.io/Titanic-Dataset-Analysis/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#content">Titanic Dataset Analysis</a>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#what">What it is</a></li>
+          <li><a href="#used">Where it's used</a></li>
+          <li><a href="#run">Run locally</a></li>
+          <li><a href="#stack">Tech stack</a></li>
+          <li><a href="#future">Future scope</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="content">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Python · pandas · Seaborn</p>
+          <h1 id="content" tabindex="-1">Titanic Dataset Analysis</h1>
+          <p class="tagline">Clean the Kaggle Titanic CSVs, then plot how age, class, sex, and fare relate to survival.</p>
+          <ul class="badges" aria-label="Technologies">
+            <li>Python</li>
+            <li>pandas</li>
+            <li>NumPy</li>
+            <li>Matplotlib</li>
+            <li>Seaborn</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-github" href="https://github.com/Siddhubn/Titanic-Dataset-Analysis">View on GitHub</a>
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <svg class="mark" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <rect x="18" y="28" width="124" height="104" stroke="#ffffff" stroke-width="3"/>
+            <path d="M18 52h124" stroke="#2a2a2a" stroke-width="2"/>
+            <path d="M48 28v104M88 28v104M128 28v104" stroke="#2a2a2a" stroke-width="2"/>
+            <rect x="28" y="62" width="12" height="28" fill="#e10600"/>
+            <rect x="58" y="74" width="12" height="40" fill="#ffffff"/>
+            <rect x="98" y="68" width="12" height="34" fill="#e10600"/>
+            <rect x="128" y="86" width="12" height="22" fill="#ffffff"/>
+          </svg>
+          <dl class="aside-facts">
+            <div>
+              <dt>Train</dt>
+              <dd>891 labeled rows in <code>dataset/train.csv</code></dd>
+            </div>
+            <div>
+              <dt>Test</dt>
+              <dd>418 rows in <code>dataset/test.csv</code></dd>
+            </div>
+            <div>
+              <dt>Script</dt>
+              <dd><code>analysis.py</code> cleans, then plots</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="what" aria-labelledby="what-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">01</p>
+          <h2 id="what-heading">What it is</h2>
+        </div>
+        <div class="prose">
+          <p>This repo is a single Python script, <code>analysis.py</code>, that loads the Kaggle Titanic CSVs from <code>dataset/</code>, cleans missing values on a combined train and test frame, and runs exploratory plots on the training rows.</p>
+          <p>It fills <code>Age</code> with the median inside each <code>Pclass</code> and <code>Sex</code> group, fills <code>Embarked</code> with the mode, fills <code>Fare</code> with the median, and drops <code>Cabin</code>. It pulls a <code>Title</code> from <code>Name</code>, maps rare titles into one bucket, and maps <code>Sex</code>, <code>Embarked</code>, and <code>Title</code> to numbers before plotting.</p>
+          <p>Saved charts and screenshots live in <code>Graphs_and_Screenshots/</code>. The script itself opens each figure with <code>plt.show()</code> and prints summary and group survival rates to the console.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Load three CSVs</h3>
+            <p><code>analysis.py</code> reads <code>dataset/train.csv</code>, <code>dataset/test.csv</code>, and <code>dataset/gender_submission.csv</code>. Train has the <code>Survived</code> label. Test does not.</p>
+          </article>
+          <article class="card">
+            <h3>Clean once</h3>
+            <p>Train and test are concatenated so the same Age, Embarked, and Fare fills apply to both. Cabin is dropped. Name and Ticket are dropped after Title is taken from Name.</p>
+          </article>
+          <article class="card">
+            <h3>Title feature</h3>
+            <p>Titles are parsed from Name, rare ones become <code>Rare</code>, and <code>Mlle</code>/<code>Ms</code> map to Miss while <code>Mme</code> maps to Mrs. The result is mapped to integers 1 through 5.</p>
+          </article>
+          <article class="card">
+            <h3>Distributions</h3>
+            <p>Histograms with KDE show Age and Fare on the cleaned training data.</p>
+          </article>
+          <article class="card">
+            <h3>Survival bars and heatmaps</h3>
+            <p>Bar plots cover Sex, Pclass, Embarked, and Title. A correlation heatmap and a pairplot of key columns follow, then a scatter of Age against Fare colored by Survived.</p>
+          </article>
+          <article class="card">
+            <h3>Printed rates</h3>
+            <p>After the plots, the script prints <code>describe()</code> for selected columns and mean survival by Sex, Pclass, Embarked, and Title.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="used" aria-labelledby="used-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">02</p>
+          <h2 id="used-heading">Where it's used</h2>
+        </div>
+        <div class="prose">
+          <p>You run this on your own machine. It is a local EDA notebook-style script, not a hosted app or a Kaggle submission pipeline.</p>
+        </div>
+        <div class="split-grid">
+          <article class="card">
+            <h3>Course or portfolio EDA</h3>
+            <p>Walk through cleaning steps and the survival charts the README already summarizes.</p>
+          </article>
+          <article class="card">
+            <h3>Reproduce the graphs</h3>
+            <p>Open the figures interactively, or compare them with the PNGs and JPGs under <code>Graphs_and_Screenshots/</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Inspect the CSVs</h3>
+            <p>Start from the three files in <code>dataset/</code> that match the Kaggle Titanic layout the README describes.</p>
+          </article>
+          <article class="card">
+            <h3>A base for modeling later</h3>
+            <p>The cleaned train and test frames are ready in memory after the script's cleaning block. No model is trained yet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="run" aria-labelledby="run-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">03</p>
+          <h2 id="run-heading">Run it locally</h2>
+        </div>
+        <div class="prose">
+          <h3>Prerequisites</h3>
+          <ul class="plain-list">
+            <li>Python 3.7 or newer, per the README.</li>
+            <li>The packages the README lists: <code>pandas</code>, <code>numpy</code>, <code>matplotlib</code>, and <code>seaborn</code>. There is no <code>requirements.txt</code> in the repo.</li>
+            <li>A display for Matplotlib. Each plot calls <code>plt.show()</code>.</li>
+          </ul>
+        </div>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Clone and install</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-install" aria-label="Copy install commands">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-install">git clone https://github.com/Siddhubn/Titanic-Dataset-Analysis.git
+cd Titanic-Dataset-Analysis
+pip install pandas numpy matplotlib seaborn</code></pre>
+        </div>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Activate the bundled venv (Windows)</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-venv" aria-label="Copy venv activate command">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-venv">venv\Scripts\activate</code></pre>
+        </div>
+        <p>The README's run steps use that Windows activate path. On Unix you would use <code>source venv/bin/activate</code> only if you create a local venv yourself; the tracked <code>venv/</code> tree in this repo is a Windows layout (<code>Scripts</code>, <code>Lib</code>).</p>
+
+        <h3>Environment variables</h3>
+        <p>None. <code>analysis.py</code> does not read environment variables or a <code>.env</code> file. Paths to the CSVs are hard-coded as <code>dataset/train.csv</code>, <code>dataset/test.csv</code>, and <code>dataset/gender_submission.csv</code>.</p>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Start</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-run" aria-label="Copy start command">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-run">py analysis.py</code></pre>
+        </div>
+        <p>That is the command in the README. If your Python launcher is <code>python</code> instead of <code>py</code>, run <code>python analysis.py</code> from the repo root so the relative <code>dataset/</code> paths resolve.</p>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">04</p>
+          <h2 id="stack-heading">Tech stack</h2>
+        </div>
+        <ul class="stack">
+          <li>
+            <strong>Python</strong>
+            <p>3.7 or newer per the README. The entry point is <code>analysis.py</code>.</p>
+          </li>
+          <li>
+            <strong>pandas</strong>
+            <p>Reads the CSVs, fills missing values, maps categories, and groups survival rates.</p>
+          </li>
+          <li>
+            <strong>NumPy</strong>
+            <p>Sets <code>Survived</code> to <code>np.nan</code> on the test frame before the concat so cleaning can run on both sets.</p>
+          </li>
+          <li>
+            <strong>Matplotlib</strong>
+            <p>Figure sizing and <code>plt.show()</code> for each chart.</p>
+          </li>
+          <li>
+            <strong>Seaborn</strong>
+            <p><code>sns.set_theme</code>, histplots, barplots, heatmap, pairplot, and scatterplot.</p>
+          </li>
+          <li>
+            <strong>Kaggle Titanic CSVs</strong>
+            <p>Files under <code>dataset/</code>: <code>train.csv</code>, <code>test.csv</code>, and <code>gender_submission.csv</code>.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="future" aria-labelledby="future-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">05</p>
+          <h2 id="future-heading">Future scope</h2>
+        </div>
+        <div class="prose">
+          <p>These are the next steps already implied by the code and the docs, not a new product plan.</p>
+        </div>
+        <ol class="steps">
+          <li>Train a model on the cleaned train frame and score <code>dataset/test.csv</code>, as the README's Future Improvements section already lists. The script stops at EDA.</li>
+          <li>Use <code>gender_submission_df</code>, or stop loading it. <code>analysis.py</code> reads <code>dataset/gender_submission.csv</code> and never references that frame again.</li>
+          <li>Add a <code>requirements.txt</code>. The README tells you to <code>pip install pandas numpy matplotlib seaborn</code>, but no lock or requirements file is in the tree.</li>
+          <li>Save figures from the script into <code>Graphs_and_Screenshots/</code>. Today the PNGs and JPGs there are separate from the <code>plt.show()</code> calls.</li>
+          <li>Document a Unix activate path alongside the README's <code>venv\Scripts\activate</code> and <code>py analysis.py</code> steps, or note that the committed <code>venv/</code> is Windows-oriented.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by <a href="https://github.com/Siddhubn">Siddharth B N</a></p>
+    </div>
+  </footer>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+      <path d="M16 8V5H4v12h3" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5 10 17.5 19 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+    </symbol>
+  </svg>
+  <script src="script.js"></script>
+</body>
+</html>
